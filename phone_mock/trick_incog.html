@@ -80,7 +80,9 @@ body{font-family:'Roboto','Noto Sans','Noto Sans Telugu',sans-serif;color:#1f1f1
 .check{width:120px;height:120px;border-radius:50%;background:#1e8e3e;margin:0 auto 26px;position:relative}
 .check:after{content:'';position:absolute;left:38px;top:22px;width:34px;height:60px;border-right:12px solid #fff;border-bottom:12px solid #fff;transform:rotate(45deg)}
 
-.layer{position:absolute;inset:0;opacity:0;overflow:hidden}
+.layer{position:absolute;inset:0;opacity:0;overflow:hidden;z-index:10}
+#phone{z-index:1}
+#sub,#wm{z-index:50}
 #shock{background:radial-gradient(circle at 50% 55%,#ff2d2d 0%,#9b0000 55%,#300000 100%)}
 #shock .tri{position:absolute;left:50%;top:930px;width:520px;height:460px;margin-left:-260px}
 #shock .big{position:absolute;left:0;right:0;top:1420px;text-align:center;font:900 112px 'Roboto';color:#fff;letter-spacing:2px;text-shadow:0 8px 30px rgba(0,0,0,.6)}
@@ -259,7 +261,7 @@ function layers(t) {
   let bo = 0, bt = ""; for (const [a, b, l] of BR) { const o = win(t, a, b, 0.2); if (o > bo) { bo = o; bt = l; } }
   $("broll").style.opacity = bo; if ($("brt").textContent !== bt && bt) $("brt").textContent = bt;
   $("brk").style.transform = `scale(${1.05 + 0.05 * Math.sin(t * 0.4)}) translateX(${Math.sin(t * 0.3) * 30}px)`;
-  $("appbadge").style.opacity = win(t, A.L8 - 0.2, A.L12, 0.3);
+  $("appbadge").style.opacity = win(t, A.L8 - 0.2, A.L12, 0.3) * (1 - bo);
   // face circle slot on line 12
   $("facecirc").style.opacity = lin(t, A.L12 - 0.2, A.L12 + 0.2);
 }

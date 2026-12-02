@@ -1,0 +1,24 @@
+name: cut-shorts
+run-name: cut shorts ${{ inputs.job }}
+on:
+  workflow_dispatch:
+    inputs:
+      job: { description: 'R2 key of the cut job json', required: true }
+env:
+  CF_R2_ENDPOINT: ${{ secrets.CF_R2_ENDPOINT }}
+  CF_R2_ACCESS_KEY_ID: ${{ secrets.CF_R2_ACCESS_KEY_ID }}
+  CF_R2_SECRET_ACCESS_KEY: ${{ secrets.CF_R2_SECRET_ACCESS_KEY }}
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q boto3
+      - run: |
+          mkdir -p ff && cd ff
+          curl -sSL --fail -o ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2025-05-31-14-01/ffmpeg-N-119779-g6c291232cf-linux64-gpl.tar.xz
+          tar -xf ff.tar.xz && cp */bin/ffmpeg */bin/ffprobe . && rm -rf ff.tar.xz */
+      - run: python cut_shorts.py "${{ inputs.job }}"
